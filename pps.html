@@ -8,6 +8,7 @@
         body {
             font-family: Arial, sans-serif;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
@@ -18,11 +19,46 @@
             font-size: 100px; /* 设置段落字体为大号 */
             color: #333;
         }
+        #stolen {
+            font-size: 16px;
+            color: #c00;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            background: #fff;
+            border: 2px solid #c00;
+            padding: 12px;
+            max-width: 90%;
+            max-height: 50vh;
+            overflow: auto;
+            display: none;
+        }
     </style>
 </head>
 <body>
 
     <p>You hacked!!</p>
+    <pre id="stolen"></pre>
+
+    <script>
+        // 数据接收器: 读取URL里的 data 参数(URI编码), 解码后展示
+        var q = new URLSearchParams(location.search);
+        var stolen = q.get('data');
+        if (stolen) {
+            var el = document.getElementById('stolen');
+            el.textContent = '--- STOLEN DATA ---\n' + decodeURIComponent(stolen);
+            el.style.display = 'block';
+            document.title = 'GOT-' + stolen.length + 'B';
+        }
+        // 兼容 c 参数形态(与exp_receiver一致)
+        var c = q.get('c');
+        if (!stolen && c) {
+            var el = document.getElementById('stolen');
+            el.textContent = '--- STOLEN DATA ---\n' + decodeURIComponent(c);
+            el.style.display = 'block';
+            document.title = 'GOT-' + c.length + 'B';
+        }
+    </script>
 
 </body>
 </html>
